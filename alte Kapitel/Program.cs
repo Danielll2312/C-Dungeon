@@ -19,17 +19,17 @@ internal class Program
 
         System.Console.WriteLine("> DIE VERLASSENE KRYPTA <");
         System.Console.WriteLine("-------------------------");
-        //Prolog und Vorgeschichte zur Seuchenausbreitung
-        System.Console.WriteLine("Sie sind einer der letzten tausend Überlebenden auf der Welt.");
-        System.Console.WriteLine("Eine Seuche ist ausgebrochen und hat ihre ganze Familie umgebracht.\n Sie waren schlau genug und vorbereitet und haben in ihrem Bunker mit Konserven und einem Radio gewartet.");
-        System.Console.WriteLine("Es sind Monate vergangen bis eine Nachricht im Radio auftauchte und Sie den Anweisungen im Radio folgten\num ein mögliches Gegenmittel zu finden.");
+        //Prolog und Vorgeschichte 
+        System.Console.WriteLine("Sie erwachen von einem Schlaf.");
+        System.Console.WriteLine("Sie fühlen sich komisch.\n Als sie aus dem Fenster schauten sahen sie einen schwebenden Riss auf der Straße.");
+        System.Console.WriteLine("Ohne zu zögern verlassen Sie ihr Haus und nähern sich dem Riss.\n Auf einen Schlag sieht alles anders aus.");
         Console.WriteLine("Sie stehen vor einem verwitterten Steintor, welches mit etwas wie schwarzem Schimmel überzogen ist.\n");
 
         System.Console.Write("Auf dem Tor steht in rot: ");
         System.Console.WriteLine("\"KEHR UM!\"\n");
-        System.Console.WriteLine("In der Hoffnung dort ein Heilmittel zu finden, gehen Sie durch das Tor");
-        System.Console.WriteLine("Sie sehen ein helles Licht und zögern kurz...");
-        System.Console.WriteLine("Da sie sowieso nichts zu verlieren haben und endlich etwas sinnvolles für die Menschheit machen wollen\n entscheiden Sie sich ins Licht zu laufen");
+        System.Console.WriteLine("In der Hoffnung dass dies nur ein Traum ist und Sie sich \nalles vorstellen, gehen Sie durch das Tor");
+        System.Console.WriteLine("Sie sehen ein helles Licht und zögern kurz...\n");
+        System.Console.WriteLine("Sie entscheiden Sie sich ins Licht zu laufen");
         System.Console.WriteLine("Ein lauter Knall ertönt und ihre Ohren schmerzen und Sie befinden sich in einem Raum ohne Türen oder Fenster");
         System.Console.WriteLine("Vor Ihnen erscheint eine Art Hologram mit Wörtern und Sie beginnen es zu lesen..\n");
         System.Console.WriteLine("--- AKTUELLER ZUSTAND ---");
@@ -40,7 +40,7 @@ internal class Program
         System.Console.WriteLine("Sie sind verwirrt und probieren das Hologram anzufassen und es erscheint ein neuer Text mit einer Aufforderung\n");
         System.Console.Write("Wie soll Ihr Held heißen?: ");
         string name = Console.ReadLine() ?? "Held";
-        if (string.IsNullOrEmpty(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
             name = "Unbekannter";
         }
@@ -51,6 +51,7 @@ internal class Program
         
         string klasse = Console.ReadLine() ?? "1";
         int klassenwahl = int.Parse(klasse);
+
         //Kurze Info bevor man auswählt als Addon?
         if(klassenwahl == 1)
         {
@@ -107,12 +108,14 @@ internal class Program
         int wurf2 = Random.Shared.Next(1,7);
         int wurf3 = Random.Shared.Next(1,7);
         int wurf4 = Random.Shared.Next(1,7);
-        System.Console.WriteLine("Ihr niedrigster Wurf wurde entfernt.");
 
         int niedrigsterWurf = Math.Min(
             Math.Min(wurf1, wurf2), 
             Math.Min(wurf3, wurf4)
         );
+        Console.WriteLine("Deine gewürfelten Werte: " + wurf1 + ", " + wurf2 + ", " + wurf3 + ", " + wurf4);
+        System.Console.WriteLine("Ihr niedrigster Wurf wurde entfernt: " + niedrigsterWurf);
+
 
         int staerke = wurf1+wurf2+wurf3+wurf4-niedrigsterWurf;
         if (staerke <= 10)
@@ -148,7 +151,7 @@ internal class Program
                 System.Console.WriteLine("Sie stemmen sich gegen das schwere Tor.");
                 zugangsBonus = staerke;
                 w20 = Random.Shared.Next(1, 21);
-                Console.WriteLine($"W20: {w20}\n");
+                Console.WriteLine($"Sie haben einen Würfel geworfen: {w20}\n");
 
                 int gesamtErgebnis = w20 + zugangsBonus;
                 bool erfolg;
@@ -274,7 +277,7 @@ internal class Program
                 }
                 else
                 {
-                    char erstesZeichen = schluesselwort[0];
+                    char erstesZeichen = eingabe[0];
                     if (eingabe.Contains(schluesselwort))
                     {
                         System.Console.WriteLine("Die Rune leuchtet: Das Schlüsselwort ist in der Inschrift enthalten.");
@@ -288,12 +291,13 @@ internal class Program
                         System.Console.WriteLine($"Der Runenruf: {eingabe.ToUpper()}");
                     }  
                 }
+                System.Console.Write($"Eine Katze läuft an Ihnen vorbei. Sie sind verwundert als sie anfängt zu sprechen\nSie bietet einen Heiltrank als Kostprobe an\nDie Katze fragt wie stark der Heiltrank sein soll: ");
+                int heilung = int.Parse(Console.ReadLine());
+                lebenspunkte = Math.Clamp(lebenspunkte + heilung, 0, maximaleLebenspunkte);
+                
             }
             System.Console.WriteLine($"Ihr {klassenname} {name} besitzt: \n{staerke} Stärke, {lebenspunkte} Lebenspunkte, {gold} Gold und ist im Dungeon: {imDungeon}\n ");
-            System.Console.Write($"Eine Katze läuft an Ihnen vorbei. Sie sind verwundert als sie anfängt zu sprechen\nSie bietet einen Heiltrank als Kostprobe an\nDie Katze fragt wie stark der Heiltrank sein soll: ");
-            int heilung = int.Parse(Console.ReadLine());
-            lebenspunkte = Math.Clamp(lebenspunkte + heilung, 0, maximaleLebenspunkte);
-            System.Console.WriteLine($"Lebenspunkte: {lebenspunkte}\nLebenspunkte(Prozent):{(double)lebenspunkte/maximaleLebenspunkte * 100}");
+            System.Console.WriteLine($"\nLebenspunkte: {lebenspunkte}\nLebenspunkte(Prozent):{(double)lebenspunkte/maximaleLebenspunkte * 100}");
         }                
     }
 }
