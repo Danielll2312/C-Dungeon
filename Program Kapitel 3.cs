@@ -22,28 +22,14 @@ internal class Program
         int intelligenz = 0;
         int angriffsBonus = 0;
 
-
         //Gegner erstellen
-        Gegner Goblin = new Gegner();
-        Goblin.Name = "Goblin";
-        Goblin.Lebenspunkte = 10;
-        Console.WriteLine($"Gegner erstellt: {Goblin.Name} mit {Goblin.Lebenspunkte} Lebenspunkten");
+        Gegner Goblin = new Gegner("Goblin", 10, 11, 2, 4);
+        Gegner Skelett = new Gegner("Skelett", 8, 12, 1, 6);
+        Gegner Ork = new Gegner("Ork", 0, 8, 5, 5);
 
-        Gegner Skelett = new Gegner();
-        Skelett.Name = "Skelett";
-        Skelett.Lebenspunkte = 15;
-        Skelett.ErhalteSchaden(5); 
-        Console.WriteLine($"Gegner erstellt: {Skelett.Name} mit {Skelett.Lebenspunkte} Lebenspunkten");
-
-        Gegner Ork = new Gegner();
-        Ork.Name = "Ork";
-        Ork.Lebenspunkte = 20;
-        Console.WriteLine($"Gegner erstellt: {Ork.Name} mit {Ork.Lebenspunkte} Lebenspunkten");
-
-
-        string[] gegnerNamen = { "Goblin", "Ork", "Troll" };
-        int[] gegnerLebenspunkte = {10, 20, 30};
-        int[] gegnerRuestung = {5, 10, 15};
+        string[] gegnerNamen = { "Goblin", "Ork", "Troll", "Skelett"};
+        int[] gegnerLebenspunkte = {10, 20, 30, 8};
+        int[] gegnerRuestung = {5, 10, 15, 1};
 
         for (int i = 0; i < gegnerNamen.Length; i++)
         {

@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Kapitel 3 starten",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Kapitel 3 bauen",
+            "program": "${workspaceFolder}/bin/Debug/net10.0/Projekt.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}
