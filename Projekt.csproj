@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="Program Kapitel 3.cs" />
     <Compile Include="Gegner.cs" />
+    <Compile Include="Wuerfel.cs" />
   </ItemGroup>
 </Project>

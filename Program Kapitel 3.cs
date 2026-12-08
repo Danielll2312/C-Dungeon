@@ -70,11 +70,11 @@ internal class Program
         System.Console.WriteLine("Sie würfeln mit 4 W6 Würfeln.");
 
         System.Console.WriteLine("Stärke: ");
-        staerke = AttributAuswuerfeln();
+        staerke = Wuerfel.AttributAuswuerfeln();
         System.Console.WriteLine("Geschicklichkeit: ");
-        geschicklichkeit = AttributAuswuerfeln();
+        geschicklichkeit = Wuerfel.AttributAuswuerfeln();
         System.Console.WriteLine("Intelligenz: ");
-        intelligenz = AttributAuswuerfeln();
+        intelligenz = Wuerfel.AttributAuswuerfeln();
         if (staerke <= 10)
         {
             System.Console.WriteLine($"Sie erhalten zusätzliche Stärke von {staerke}, ziemlich schwach!");
@@ -150,7 +150,7 @@ internal class Program
             {
                 System.Console.WriteLine("Sie stemmen sich gegen das schwere Tor.");
                 zugangsBonus = staerke;
-                w20 = Wuerfel(20);
+                w20 = Wuerfel.W20();
                 Console.WriteLine($"Sie haben einen Würfel geworfen: {w20}\n");
 
                 int gesamtErgebnis = w20 + zugangsBonus;
@@ -189,7 +189,7 @@ internal class Program
             {
                 System.Console.WriteLine("Sie suchen nach einem Buch um eine Geheimtür zu öffnen.");
                 zugangsBonus = staerke;
-                w20 = Wuerfel(20);
+                w20 = Wuerfel.W20();
                 Console.WriteLine($"W20: {w20}\n");
 
                 int gesamtErgebnis = w20 + zugangsBonus;
@@ -228,7 +228,7 @@ internal class Program
             {
                 System.Console.WriteLine("Sie entziffern die Zeichen der Tür.");
                 zugangsBonus = staerke;
-                w20 = Wuerfel(20);
+                w20 = Wuerfel.W20();
                 Console.WriteLine($"W20: {w20}\n");
 
                 int gesamtErgebnis = w20 + zugangsBonus;
@@ -329,7 +329,7 @@ internal class Program
         {
             System.Console.WriteLine("Spieler greift an!");
             // Zum Testen voruebergehend durch 1 oder 20 ersetzen.
-            int w20 = Wuerfel(20);
+            int w20 = Wuerfel.W20();
             Console.WriteLine($"Ihr Wurf: {w20}, Angriffsbonus: {spielerBonus}");
 
             bool trifft;
@@ -353,7 +353,7 @@ internal class Program
             if (trifft)
             {
                 // Beide Seiten verursachen bei einem Angriff einen W6 Schaden.
-                int schaden = Wuerfel(6);
+                int schaden = Wuerfel.Wuerfeln(6);
                 gegnerLP = Math.Max(0, gegnerLP - schaden);
                 Console.WriteLine($"Sie treffen {gegnerName} und verursachen {schaden} Schaden.");
             }
@@ -368,7 +368,7 @@ internal class Program
                 break; // Ein besiegter Gegner greift nicht mehr an.
             }
 
-            int gegnerSchaden = Wuerfel(6);
+            int gegnerSchaden = Wuerfel.Wuerfeln(6);
             spielerLP = Math.Max(0, spielerLP - gegnerSchaden);
             Console.WriteLine($"{gegnerName} greift an und verursacht {gegnerSchaden} Schaden.");
             Console.WriteLine($"Spieler LP: {spielerLP}, Gegner LP: {gegnerLP}");
@@ -439,37 +439,9 @@ internal class Program
         Console.WriteLine($"Im Dungeon: {imDungeon}");
     }
 
-    static int Wuerfel(int seiten)
-    {
-        int ergebnis = Random.Shared.Next(1, seiten + 1);
-        return ergebnis;
-    }
-
     static int BerechneAngriffsBonus(int attribut)
     {
         int bonus = attribut / 3;
         return bonus;
-    }
-
-    static int AttributAuswuerfeln()
-    {
-        int sum = 0;
-        int minWurf = 7;
-        for (int i = 0; i < 4; i++)
-        {
-            int wurf = Wuerfel(6);
-            if (wurf < minWurf)
-            {
-                minWurf = wurf;
-            }
-            System.Console.WriteLine($"Wurf {i + 1}: {wurf}");
-            sum += wurf;
-        }
-        Console.WriteLine($"Summe der Würfe: {sum}");
-        System.Console.WriteLine($"Kleinster Wurf: {minWurf}");
-        sum -= minWurf;
-        System.Console.WriteLine($"Ihr kleinster Wurf wurde abgezogen: {sum}");
-
-        return sum;
     }
 }
